@@ -5,8 +5,7 @@ if (!token) {
 async function loadTasks() {
     try {
             const response = await fetchWithAuth('/load/tasks', {
-            headers: {'Content-Type': 'application/json'
-        }
+            headers: {'Content-Type': 'application/json'}
     });
         if (!response.ok) throw new Error('HTTP ' + response.status);
         const tasks = await response.json();
@@ -16,7 +15,7 @@ async function loadTasks() {
 
         tasks.forEach((task) => {
             const liElement = document.createElement("li");
-            liElement.textContent = (task.status ? "✅ " : "❌ ") + task.title;
+            liElement.textContent = (task.status ? "✅ " : "🔲 ") + task.title;
 
             const deleteBtn = document.createElement('button');
             deleteBtn.textContent = 'Удалить';
@@ -24,9 +23,15 @@ async function loadTasks() {
 
             const statusBtn = document.createElement('button');
             statusBtn.textContent = 'Поменять статус';
-            statusBtn.addEventListener('click', async () => await markTask(task.id));
+            statusBtn.addEventListener('click', async () => await markTask(task.id, task.status));
 
-            liElement.append(deleteBtn, statusBtn);
+            const liPriority = document.createElement("span");
+            liPriority.textContent =
+              task.priority === 1 ? ' Приоритет: большой' :
+              task.priority === 2 ? ' Приоритет: средний' :
+              task.priority === 3 ? ' Приоритет: маленький' : '';
+
+            liElement.append(deleteBtn, statusBtn, liPriority);
             ulElement.appendChild(liElement);
         });
     } catch(error) {
@@ -37,17 +42,17 @@ async function addTask() {
     const inputElement = document.getElementById("task-input");
     const taskTitle = inputElement.value;
 
-    if (!taskTitle.trim()) {
+        if (!taskTitle.trim()) {
         alert("Введите название задачи!");
         return;
     }
-
+    const selected = document.querySelector('input[name="choice"]:checked');
     try {
 
         const response = await fetchWithAuth('/add/tasks', {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify({title: taskTitle.trim()})
+            body: JSON.stringify({title: taskTitle.trim(), priority: selected.value})
         });
         if (!response.ok) throw new Error('HTTP ' + response.status);
         inputElement.value = "";
@@ -73,11 +78,13 @@ async function deleteTask(id) {
         console.error('Ошибка удаления:', error);
     }
 }
-async function markTask(id) {
+async function markTask(id, currentStatus) {
+    const newStatus = !currentStatus;
     try {
         const response = await fetchWithAuth(`/change/status/tasks/${id}`, {
             method: 'PATCH',
-            headers: {'Content-Type': 'application/json'}
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({status: newStatus})
         });
         if (!response.ok) throw new Error('HTTP ' + response.status);
         await loadTasks();
@@ -124,4 +131,29 @@ async function fetchWithAuth(url, options = {}) {
 
     return response;
 }
+
+async function TaskMenu(){
+    const modal = document.getElementById("myModal");
+    const closeBtn = document.querySelector(".close");
+    const create = document.getElementById("create");
+    const inputElement = document.getElementById("task-input");
+    const taskTitle = inputElement.value;
+    if (!taskTitle.trim()) {
+        alert("Введите название задачи!");
+        return;
+    }
+
+    document.getElementById("name-task").textContent = taskTitle.trim();
+    
+    modal.style.display = "block";
+
+    create.onclick = () => {
+        modal.style.display = "none";
+        addTask()
+};
+    closeBtn.onclick = () => {
+        modal.style.display = "none";
+};
+}
+
 loadTasks();

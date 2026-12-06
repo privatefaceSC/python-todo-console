@@ -1,0 +1,27 @@
+.modal {
+  display: none;
+  position: fixed; /* располагаться относительно окна браузера */
+  z-index: 1000; /* порядок наложения элементов */
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* затемнение фона */
+}
+
+.modal-content {
+  background: #fff;
+  margin: 10% auto; /* Отступы по вертикали, центрирование по горизонтали */
+  padding: 20px; /* внутренний отступ */
+  width: 400px;
+  border-radius: 30px; /* скругление углов */
+  position: relative; /* относительно него будет позицианироваться крестик */
+}
+
+.close {
+  position: absolute; /* Позиционирование внутри окна */
+  top: 10px; /* 10px от верхнего края */
+  right: 15px; /* 15px от правого края */
+  font-size: 24px; /* Размер крестика */
+  cursor: pointer; /* курсор меняется со стрелки на руку */
+}
