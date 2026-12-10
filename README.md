@@ -8,7 +8,7 @@
 
 # Технологии
 
-Backend: Python, FastAPI, SQLite
+Backend: Python, FastAPI, PostgreSQL
 
 Frontend: HTML, CSS, JavaSckript
 
