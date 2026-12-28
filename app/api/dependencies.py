@@ -1,23 +1,26 @@
 from fastapi import Depends, HTTPException, status
 from sqlalchemy.orm import Session
 import jwt
+
+from app.core.config import get_settings
 from app.db.session import get_db
 from app.services.task import TaskServices
 from app.services.user import UserServices
 from fastapi.security import OAuth2PasswordBearer
-import os
-from dotenv import load_dotenv
 
 
-load_dotenv()
-SECRET_KEY = os.getenv("SECRET_KEY")
-ALGORITHM = os.getenv("ALGORITHM")
-ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "15"))
+settings = get_settings()
+
+SECRET_KEY = settings.SECRET_KEY
+ALGORITHM = settings.ALGORITHM
+ACCESS_TOKEN_EXPIRE_MINUTES = settings.ACCESS_TOKEN_EXPIRE_MINUTES
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
 
 def get_task_service(db: Session = Depends(get_db)):
-    return TaskServices(db)
+    return TaskServices(
+        db=db
+    )
 
 def get_user_services(db: Session = Depends(get_db)):
     return UserServices(db)

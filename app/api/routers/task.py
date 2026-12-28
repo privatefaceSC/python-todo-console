@@ -24,7 +24,7 @@ def delete_task(task_id: int, task_service: TaskServices = Depends(get_task_serv
     except TaskNotFound as e:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e))
 
-router.patch("/rename/task/{task_id}")
+@router.patch("/rename/task/{task_id}")
 def rename_task(task_id: int, task: TaskUpdateSchema, task_service: TaskServices = Depends(get_task_service), user_id: int = Depends(get_current_user_id)):
     ...
 
