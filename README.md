@@ -1,30 +1,19 @@
 # Python To-Do App
 
+Веб-приложение для управления задачами.
+
+**Демо** [https://to-do.alwaysdata.net/]
+
+## Технологии
+
+**Backend:** Python, FastAPI, PostgreSQL, Redis
+**Frontend:** HTML, CSS, JavaScript
+**Деплой:** Alwaysdata, GitHub Actions
 
 
-Полноценное приложение для управления задачами с REST API и веб интерфейсом.
+## Локальный запуск
 
+Установите и запустите Docker Desktop. В корне проекта выполните:
 
-
-# Технологии
-
-Backend: Python, FastAPI, PostgreSQL
-
-Frontend: HTML, CSS, JavaSckript
-
-Инструменты: uv, Docker, Git
-
-Деплой: Alwaysdata (CI/CD через GitHub Actions)
-
-
-
-
-
-Вы можете посмотреть работу приложения здесь: https://to-do.alwaysdata.net
-
-
-
-# Docker
-
-Проект также упакован в Docker. Запуск: `docker run -p 8000:8000 privateface/my_todo:latest`
-
+```bash
+docker compose up --build

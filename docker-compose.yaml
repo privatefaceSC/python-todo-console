@@ -4,21 +4,23 @@ services:
     container_name: fastapi-app
     ports:
       - "8000:8000"
-    env_file:
-      - .env
+    environment:
+      DATABASE_URL: "${DATABASE_URL:-postgresql+psycopg://postgres:admin@postgres:5432/postgres}"
+      REDIS_URL: "${REDIS_URL:-redis://redis:6379/0}"
     depends_on:
       - postgres
+      - redis
   postgres:
-    image: postgres:16-alpine
+    image: postgres:18-alpine
     ports:
       - "15432:5432"
     environment:
       POSTGRES_USER: "${POSTGRES_USER:-postgres}"
       POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-admin}"
       POSTGRES_DB: "${POSTGRES_DB:-postgres}"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
+  redis:
+    image: redis:latest
+    container_name: todo-redis
+    ports:
+      - "6379:6379"
 
-
-volumes:
-  postgres_data:
