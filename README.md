@@ -16,3 +16,5 @@
 
 ```bash
 docker compose up --build
+
+После запуска откройте в браузере [http://localhost:8000](http://localhost:8000).
